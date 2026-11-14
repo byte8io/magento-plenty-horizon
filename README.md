@@ -29,6 +29,10 @@ Stores → Configuration → Byte8 → PlentyONE Support Diagnostics: cron expre
 - A new explain kind implements `Api\Explain\ResolverInterface` and is listed under `resolvers`.
 - Knowledge: add or edit a Markdown file in `docs/knowledge`. First line `# Title`, optional `Module:` and `Tags:` lines, one `##` heading per section.
 
+## Horizon gateway
+
+The module registers the connector as a Horizon **diagnostics source** (`Byte8\Horizon\Api\Diagnostics\SourceInterface`, type `plenty`). With a diagnostics key issued under *Support diagnostics* on the store's page in the Horizon dashboard and pasted into Stores → Configuration → Byte8 → Horizon → Diagnostics Key, the gateway's `integration_sources`, `integration_snapshot`, `integration_explain` and `integration_knowledge` MCP tools serve the same snapshot, explain and knowledge output as the CLI. The diagnostics key unlocks nothing else on the store. No gateway connection is needed for the CLI.
+
 ## Dependencies
 
-Requires the core connector modules (`byte8/module-core`, `module-profile`, `module-profile-notification`, `module-plenty-core`, `module-plenty-item`, `module-plenty-order`). Optional: `byte8/module-pulsar` (current health checks in the snapshot), `byte8/module-horizon` (gateway access, Horizon Phase 10).
+Requires the core connector modules (`byte8/module-core`, `module-profile`, `module-profile-notification`, `module-plenty-core`, `module-plenty-item`, `module-plenty-order`) and `byte8/module-horizon` ≥ 1.9 (free; works without a Horizon plan or gateway connection). Optional: `byte8/module-pulsar` (current health checks in the snapshot).

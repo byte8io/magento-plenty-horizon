@@ -15,6 +15,7 @@
             <module name="Byte8_PlentyCore"/>
             <module name="Byte8_PlentyItem"/>
             <module name="Byte8_PlentyOrder"/>
+            <module name="Byte8_Horizon"/>
         </sequence>
     </module>
 </config>

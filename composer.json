@@ -17,11 +17,11 @@
         "byte8/module-profile-notification": "*",
         "byte8/module-plenty-core": "*",
         "byte8/module-plenty-item": "*",
-        "byte8/module-plenty-order": "*"
+        "byte8/module-plenty-order": "*",
+        "byte8/module-horizon": ">=1.9"
     },
     "suggest": {
-        "byte8/module-pulsar": "Adds the current Pulsar health checks to the diagnostic snapshot",
-        "byte8/module-horizon": "Exposes the snapshot, explain and knowledge services to the Horizon gateway"
+        "byte8/module-pulsar": "Adds the current Pulsar health checks to the diagnostic snapshot"
     },
     "autoload": {
         "files": [

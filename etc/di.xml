@@ -43,6 +43,15 @@
         </arguments>
     </type>
 
+    <!-- Register the connector as a Horizon diagnostics source (byte8/module-horizon ≥ 1.9). -->
+    <type name="Byte8\Horizon\Model\Diagnostics\SourcePool">
+        <arguments>
+            <argument name="sources" xsi:type="array">
+                <item name="plenty" xsi:type="object">Byte8\PlentyHorizon\Model\Horizon\DiagnosticsSource</item>
+            </argument>
+        </arguments>
+    </type>
+
     <type name="Magento\Framework\Console\CommandListInterface">
         <arguments>
             <argument name="commands" xsi:type="array">
