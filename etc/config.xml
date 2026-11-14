@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <byte8_plenty_horizon>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <snapshot>
+                <cron_expr>0 * * * *</cron_expr>
+                <retention>48</retention>
+                <history_hours>24</history_hours>
+                <history_limit>200</history_limit>
+                <error_limit>20</error_limit>
+                <api_error_limit>100</api_error_limit>
+                <log_file>var/log/byte8/core.log</log_file>
+                <include_integrity>1</include_integrity>
+                <include_pulsar>1</include_pulsar>
+            </snapshot>
+        </byte8_plenty_horizon>
+    </default>
+</config>

@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Byte8\PlentyHorizon\Api\Data\SnapshotInterface" type="Byte8\PlentyHorizon\Model\Snapshot"/>
+    <preference for="Byte8\PlentyHorizon\Api\Snapshot\FiltersInterface" type="Byte8\PlentyHorizon\Model\Snapshot\Filters"/>
+    <preference for="Byte8\PlentyHorizon\Api\SnapshotManagementInterface" type="Byte8\PlentyHorizon\Model\SnapshotManagement"/>
+    <preference for="Byte8\PlentyHorizon\Api\RedactorInterface" type="Byte8\PlentyHorizon\Model\Redactor"/>
+    <preference for="Byte8\PlentyHorizon\Api\ExplainServiceInterface" type="Byte8\PlentyHorizon\Model\Explain\ExplainService"/>
+    <preference for="Byte8\PlentyHorizon\Api\KnowledgeInterface" type="Byte8\PlentyHorizon\Model\Knowledge\Knowledge"/>
+
+    <!-- Snapshot sections, in output order. Add a section by implementing SectionInterface and listing it here. -->
+    <type name="Byte8\PlentyHorizon\Model\SnapshotManagement">
+        <arguments>
+            <argument name="sections" xsi:type="array">
+                <item name="environment" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Environment</item>
+                <item name="client" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Client</item>
+                <item name="cron" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Cron</item>
+                <item name="profiles" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Profiles</item>
+                <item name="history" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\History</item>
+                <item name="notifications" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Notifications</item>
+                <item name="queues" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Queues</item>
+                <item name="entities" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Entities</item>
+                <item name="api_errors" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\ApiErrors</item>
+                <item name="integrity" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Integrity</item>
+                <item name="pulsar" xsi:type="object">Byte8\PlentyHorizon\Model\Snapshot\Section\Pulsar</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Explain resolvers, one per entity kind. -->
+    <type name="Byte8\PlentyHorizon\Model\Explain\ExplainService">
+        <arguments>
+            <argument name="resolvers" xsi:type="array">
+                <item name="sku" xsi:type="object">Byte8\PlentyHorizon\Model\Explain\Resolver\Sku</item>
+                <item name="order" xsi:type="object">Byte8\PlentyHorizon\Model\Explain\Resolver\Order</item>
+                <item name="profile" xsi:type="object">Byte8\PlentyHorizon\Model\Explain\Resolver\Profile</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="byte8_support_snapshot" xsi:type="object">Byte8\PlentyHorizon\Console\Command\SnapshotCommand</item>
+                <item name="byte8_support_explain" xsi:type="object">Byte8\PlentyHorizon\Console\Command\ExplainCommand</item>
+                <item name="byte8_support_knowledge" xsi:type="object">Byte8\PlentyHorizon\Console\Command\KnowledgeCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

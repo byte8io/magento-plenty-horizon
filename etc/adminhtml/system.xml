@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="byte8_plenty_horizon" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>PlentyONE Support Diagnostics</label>
+            <tab>byte8</tab>
+            <resource>Byte8_PlentyHorizon::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Scheduled Snapshot</label>
+                    <comment>Builds a redacted diagnostic snapshot of the connector on the schedule below. The CLI commands byte8:support:snapshot and byte8:support:explain work regardless of this setting.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="snapshot" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Snapshot</label>
+                <field id="cron_expr" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Expression</label>
+                    <comment>Default: every hour. Runs in the byte8_profile cron group.</comment>
+                </field>
+                <field id="retention" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Snapshots To Keep</label>
+                    <comment>Older snapshots are deleted after each refresh.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="history_hours" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>History Window (hours)</label>
+                    <comment>Profile history, notifications and API errors newer than this are included.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="history_limit" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Max History Rows</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="error_limit" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Max Problem Messages Per Row</label>
+                    <comment>Error and warning messages kept per history row, queue or entity table.</comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="api_error_limit" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Max API Error Lines</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="log_file" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Connector Log File</label>
+                    <comment>Relative to the Magento root. PlentyONE API errors are read from the tail of this file.</comment>
+                </field>
+                <field id="include_integrity" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Run Integrity Checks</label>
+                    <comment>Includes the item mapping and order integrity checks. Disable on very large catalogues if the snapshot takes too long.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="include_pulsar" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Include Pulsar Health Checks</label>
+                    <comment>Only when byte8/module-pulsar is installed.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

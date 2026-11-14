@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="byte8_plenty_horizon_snapshot" resource="default" engine="innodb" comment="Byte8 PlentyONE connector diagnostic snapshots">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="timestamp" name="generated_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Generated At"/>
+        <column xsi:type="int" name="duration_ms" unsigned="true" nullable="false" default="0" comment="Build Duration (ms)"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="16" default="ok" comment="ok | partial"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="16" default="cli" comment="cron | cli | api"/>
+        <column xsi:type="text" name="summary" nullable="true" comment="JSON summary counts"/>
+        <column xsi:type="longtext" name="payload" nullable="true" comment="JSON redacted diagnostic bundle"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="BYTE8_PLENTY_HORIZON_SNAPSHOT_GENERATED_AT" indexType="btree">
+            <column name="generated_at"/>
+        </index>
+    </table>
+</schema>

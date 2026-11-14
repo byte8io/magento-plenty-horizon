@@ -1,0 +1,35 @@
+{
+    "name": "byte8/module-plenty-horizon",
+    "description": "Diagnostic snapshot, explain and knowledge services for the Byte8 PlentyONE connector. Evidence source for the Horizon support assistant.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Byte8 Ltd",
+            "email": "support@byte8.io"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "*",
+        "byte8/module-core": "*",
+        "byte8/module-profile": "*",
+        "byte8/module-profile-notification": "*",
+        "byte8/module-plenty-core": "*",
+        "byte8/module-plenty-item": "*",
+        "byte8/module-plenty-order": "*"
+    },
+    "suggest": {
+        "byte8/module-pulsar": "Adds the current Pulsar health checks to the diagnostic snapshot",
+        "byte8/module-horizon": "Exposes the snapshot, explain and knowledge services to the Horizon gateway"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Byte8\\PlentyHorizon\\": ""
+        }
+    },
+    "version": "1.0.0"
+}

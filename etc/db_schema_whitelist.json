@@ -1,0 +1,19 @@
+{
+    "byte8_plenty_horizon_snapshot": {
+        "column": {
+            "entity_id": true,
+            "generated_at": true,
+            "duration_ms": true,
+            "status": true,
+            "source": true,
+            "summary": true,
+            "payload": true
+        },
+        "index": {
+            "BYTE8_PLENTY_HORIZON_SNAPSHOT_GENERATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
